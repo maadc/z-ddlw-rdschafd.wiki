@@ -20,7 +20,7 @@ Das ist die Wurzel-Komponente hier ist der Einstieg in die Anwendung und alle an
 Diese Komponente bildet das eigentliche Whiteboard, die eigentliche "weiße Fläche" ab. Alle Module werden in einer Array  im "canvasmoule-Service" gespeichert. Dieses Array wird mit der *ngFor-Schleife ausgegeben und im frontend angezeigt.   
 Die Modul-Objekte haben einen Parameter _type_. Anhand diesen kann die HTML-Struktur für jedes Modul angepasst werden. Dadurch kann jede Art von Modul in einer Array gespeichert werden.
 
-Zusätzliche Aufgabe diese Komponente ist die Kommunikation mit dem "canvasmoule-Service". Die Funktionen des Services werden von hier aus aufgerufen. Zum Beispiel auf Knopfdruck, oder falls ein Objekt erstellt und bewegt wird.
+Zusätzliche Aufgabe diese Komponente ist die Kommunikation mit dem _canvasmoule.service.ts_. Die Funktionen des Services werden von hier aus aufgerufen. Zum Beispiel auf Knopfdruck, oder falls ein Objekt erstellt und bewegt wird.
 
 ### /chat
 In diesem Ordner befindet sich die Logik für den Chat, der sich hinter der Seitenleiste versteckt. Ähnlich wie die canvas-Komponente kommuniziert diese mit dem zugehörigen Service "chat.service". Falls eine Nachricht abgeschickt, oder gelöscht wird, finden Funktionsaufrufe statt. 

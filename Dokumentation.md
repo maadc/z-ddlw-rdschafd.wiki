@@ -13,21 +13,35 @@ Generell ist die Art und Weise Darstellung in [/components](#components) manifes
 **Komponente / Component:** Beschreibt das [ng-component](https://angular.io/guide/displaying-data) von Angular selbst.   
 **Modul:** Ein einzelnes Element das auf dem Whiteboard dargestellt wird. Arten: Text, Bild, Checkliste
 
+## Socket.io
+Eine kurze grundlegende Erklärung über die Funktionsweise von socket.io.
+
+Es gibt zwei Arten von Nachrichten, die zwischen Client und Server ausgetauscht werden. `socket.emit()` heißt Nachricht senden und `socket.on()` wird ausgeführt, wenn eine Nachricht eintrift. Dabei ist es entweder ein Client an den Server oder der Server an alle Clients. Es gibt auch die Möglichkeit an alle außer den initiierenden Client zu senden - Stichwort: Broadcast.   
+Mit jeder Nachricht lassen sich Objekte, Strings usw. mitschicken. 
+
+**Beispiel:** Wenn ein Client eine Chatnachricht sendet wird diese nicht lokal gespeichert, sondern es wird im Hintergrund ein `socket.emit()` ausgeführt. Die Nachricht wird an den Server geschickt und mit `socket.on()` empfangen. Die empfangende Nachricht wird dann sofort wieder an alle mit `socket.emit()` geschickt. Auch der sendende Client bekommt die Nachricht. Die Nachricht wird dann in die Array `chatRecord` eingefügt und von Angular automatisch im Frontend angezeigt.
+
+
 # /angular/app/src
+
 ## /components
 Alle offensichtlichen Abschnitte in unserem Front-End sind auf einzelne Components aufgeteilt. Vorteil ist die Übersichtlichkeit und wir können gleichzeitig an unterschiedlichen Components arbeiten ohne uns in die Quere zu kommen.
+
 ### /root
 Das ist die Wurzel-Komponente hier ist der Einstieg in die Anwendung und alle anderen Components werden eingebunden. Die Grundlegende HTML-Struktur wird in dieser Komponente definiert. CSS-Styles und HTML-Tags bestimmen den Ort und das Design der spezialisierten Komponenten.
+
 ### /canvas
 Diese Komponente bildet das eigentliche Whiteboard, die eigentliche "weiße Fläche" ab. Alle Module werden in einer Array  im [_canvasmodule.service.ts_](#canvasmodule) gespeichert. Dieses Array wird mit der *ngFor-Schleife ausgegeben und im frontend angezeigt.   
 Die Modul-Objekte haben einen Parameter _type_. Anhand diesen kann die HTML-Struktur für jedes Modul angepasst werden. Dadurch kann jede Art von Modul in einer Array gespeichert werden.
 
 Zusätzliche Aufgabe diese Komponente ist die Kommunikation mit dem [_canvasmodule.service.ts_](#canvasmodule). Die Funktionen des Services werden von hier aus aufgerufen. Zum Beispiel auf Knopfdruck, oder falls ein Objekt erstellt und bewegt wird.
 
-### /chat
-In diesem Ordner befindet sich die Logik für den Chat, der sich hinter der Seitenleiste versteckt. Ähnlich wie die [canvas](#canvas)-Komponente kommuniziert diese mit dem zugehörigen Service [_chat.service.ts_](#chat-1). Falls eine Nachricht abgeschickt, oder gelöscht wird, finden Funktionsaufrufe statt. 
+**socket.on():** Falls von Socket ein Impuls kommt, also eine Nachricht, die an alle Clients verteilt wird, werden diese in _canvas.component.ts_ verarbeitet. Falls einer der drei Fälle (neues Modul, Modul editiert, Modul gelöscht) eintritt, wird das jeweilige Modul an den [_canvasmodule.service.ts_](#canvasmodule) zur weiteren Verarbeitung übergeben.
 
-Der Chatverlauf wird im zugehörigen Service in einer Array gespeichert. Die Ausgabe-Logik befindet sich aber in _chat.component.html_. Mit einer *ngFor-Schleife werde die einzelnen Nachrichten angezeigt. Neue Nachrichten werden immer unten angezeigt. Falls der Platz für die Nachrichten nicht reicht, verlängert sich die Anzeige. Per Maus-Scoll können so alle Nachrichten überblickt werden.
+### /chat
+In diesem Ordner befindet sich die Logik für den Chat, der sich hinter der Seitenleiste versteckt. Ähnlich wie die [canvas](#canvas)-Komponente kommuniziert diese mit dem zugehörigen Service [_chat.service.ts_](#chat-1). Falls eine Nachricht abgeschickt, oder gelöscht wird, finden Funktionsaufrufe statt. Die Nachricht wird an den [_chat.service.ts_](#chat-1) übergeben, der sich um die weitere Verarbeitung kümmert.
+
+Die Ausgabe-Logik befindet sich aber in _chat.component.html_. Mit einer *ngFor-Schleife werde die einzelnen Nachrichten angezeigt. Neue Nachrichten werden immer unten angezeigt. Falls der Platz für die Nachrichten nicht reicht, verlängert sich die Anzeige. Per Maus-Scoll können so alle Nachrichten überblickt werden.
 
 ### /header
 Dieser Komponente verarbeitet alle Inhalte der Kopfzeile. Aktuell befindet sich nur der Projektname und ein Knopf, um den Chat zu öffnen darin. Bei Knopfdruck wird die Seitenleiste ausgefahren und alle Chat-Nachrichten aus der Datenbank geladen. Der POST-Request dazu befindet sich in _/services/chat/chat.service.ts_
@@ -40,11 +54,22 @@ Die Toolbar befindet sich am linken Rand. Auf Knopfdruck können dort neue Modul
 
 ## /services
 Services in Angular ist ausgelagerte Code. Aus gleichen Gründen, die auch für Komponenten sprechen, haben wir essenzielle Funktionen in Services gebündelt.
+
 ### /array-checks
 Die Idee alle Module in Arrays zu speichern, um sie dann ausgeben zu können, ist fundamental. Die Idee hinter diesem Service ist eine Funktion die Überprüft, ob ein bestimmtes Modul in der Array enthalten ist. Schließlich gibt die Funktion `true or false` zurück. Bei `true` zusätzlich die Position des Objektes in der Array. 
 
 Dieser Service kommt aber nicht mehr zum Einsatz. Wir verwenden bei unseren Modulen eine klare ID. Diese lässt sich dann sehr einfach individuell mit der Array abgleichen. 
+
 ### /canvasmodule
+In der Variable `moduleArray` werden alle Module abgelegt. Diese werden dann wegen dem [Angular data-binding](https://angular.io/guide/displaying-data) sofort ausgegeben.
+
+Es sind drei Arten von Funktionen in diesem Service verbaut:
+
+**POST-Request: ** Sobald die Applikation aufgerufen, bzw. die Webseite geladen wird, werden alle Objekte aus der Datenbank geladen und in `moduleArray` gespeichert. Mit der selbstentwickelten API-Schnittstelle werden Daten aus der Datenbank zwischen Client und Server ausgetauscht.
+
+**socket.emit(): **
+
+**socket.on():**
 ### /chat
 
 # /server

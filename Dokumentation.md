@@ -19,6 +19,8 @@ Eine kurze grundlegende Erklärung über die Funktionsweise von socket.io.
 Es gibt zwei Arten von Nachrichten, die zwischen Client und Server ausgetauscht werden. `socket.emit()` heißt Nachricht senden und `socket.on()` wird ausgeführt, wenn eine Nachricht eintrift. Dabei ist es entweder ein Client an den Server oder der Server an alle Clients. Es gibt auch die Möglichkeit an alle außer den initiierenden Client zu senden - Stichwort: Broadcast.   
 Mit jeder Nachricht lassen sich Objekte, Strings usw. mitschicken. 
 
+Durch diesen konstanten Austausch wird der Eindruck von Änderungen in Echtzeit vermittelt. Doch eigentlich werden ständig Daten von dem ändernden Client an alle anderen verteilt.
+
 **Beispiel:** Wenn ein Client eine Chatnachricht sendet wird diese nicht lokal gespeichert, sondern es wird im Hintergrund ein `socket.emit()` ausgeführt. Die Nachricht wird an den Server geschickt und mit `socket.on()` empfangen. Die empfangende Nachricht wird dann sofort wieder an alle mit `socket.emit()` geschickt. Auch der sendende Client bekommt die Nachricht. Die Nachricht wird dann in die Array `chatRecord` eingefügt und von Angular automatisch im Frontend angezeigt.
 
 
@@ -65,11 +67,14 @@ In der Variable `moduleArray` werden alle Module abgelegt. Diese werden dann weg
 
 Es sind drei Arten von Funktionen in diesem Service verbaut:
 
-**POST-Request: ** Sobald die Applikation aufgerufen, bzw. die Webseite geladen wird, werden alle Objekte aus der Datenbank geladen und in `moduleArray` gespeichert. Mit der selbstentwickelten API-Schnittstelle werden Daten aus der Datenbank zwischen Client und Server ausgetauscht.
+**POST-Request:** Sobald die Applikation aufgerufen, bzw. die Webseite geladen wird, werden alle Objekte aus der Datenbank geladen und in `moduleArray` gespeichert. Mit der selbstentwickelten API-Schnittstelle werden Daten aus der Datenbank zwischen Client und Server ausgetauscht.
 
-**socket.emit(): **
+**socket.on():** Der eigentliche Empfang von Modul-Änderungen findet in [/components/canvas](#canvas) statt. Dort wird eine Funktion aufgerufen, die wiederum eine Funktion in diesem Service aktiviert. Je nach Art der Änderung werden Module erstellt (`moduleArrayPush`), Module aktualisiert (`moduleArrayEdit`) oder Module gelöscht (`moduleArrayDelete`).   
+Bei diesen drei Funktionen wird das veränderte Modul schon als JavaScript-Objekt mitgegeben und dann mit der `moduleArray` verarbeitet.
 
-**socket.on():**
+**socket.emit():** Falls Objekte in [/toolbar](#toolbar) erstellt, in [/component/canvas](/canvas) verschoben oder verändert werden passiert in den jeweiligen Komponenten ein Funktionsaufruf. Dieser führt das jeweilige `socket.emit()` in diesem Service aus.
+
+
 ### /chat
 
 # /server

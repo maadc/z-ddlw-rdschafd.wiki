@@ -34,10 +34,14 @@ Dieser Komponente verarbeitet alle Inhalte der Kopfzeile. Aktuell befindet sich 
 Die Toolbar befindet sich am linken Rand. Auf Knopfdruck können dort neue Module in das Whiteboard eingefügt werden. Ein Knopfdruck führt die zugehörige Funktion in _/services/canvasmodule/chat.canvasmodule.ts_ aus.
 
 ## /interfaces
-[Interfaces in TypeScript](https://www.typescriptlang.org/docs/handbook/interfaces.html) definieren selbs-erstellte Typen. Mit diesen Typen können wir sichergehen, dass Module und Chatnachrichten den richtigen Objekt-Aufbau haben und somit korrekt verarbeitet werden können.
+[Interfaces in TypeScript](https://www.typescriptlang.org/docs/handbook/interfaces.html) definieren selbst-erstellte Typen. Mit diesen Typen können wir sichergehen, dass Module und Chatnachrichten den richtigen Objekt-Aufbau haben und somit korrekt verarbeitet werden können.
 
 ## /services
+Services in Angular ist ausgelagerte Code. Aus gleichen Gründen, die auch für Komponenten sprechen, haben wir essenzielle Funktionen in Services gebündelt.
 ### /array-checks
+Die Idee alle Module in Arrays zu speichern, um sie dann ausgeben zu können, ist fundamental. Die Idee hinter diesem Service ist eine Funktion die Überprüft, ob ein bestimmtes Modul in der Array enthalten ist. Schließlich gibt die Funktion `true or false` zurück. Bei `true` zusätzlich die Position des Objektes in der Array. 
+
+Dieser Service kommt aber nicht mehr zum Einsatz. Wir verwenden bei unseren Modulen eine klare ID. Diese lässt sich dann sehr einfach individuell mit der Array abgleichen. 
 ### /canvasmodule
 ### /chat
 

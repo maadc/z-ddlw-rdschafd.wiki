@@ -17,7 +17,7 @@ Alle offensichtlichen Abschnitte in unserem Front-End sind auf einzelne Componen
 ### /root
 Das ist die Wurzel-Komponente hier ist der Einstieg in die Anwendung und alle anderen Components werden eingebunden. Die Grundlegende HTML-Struktur wird in dieser Komponente definiert. CSS-Styles und HTML-Tags bestimmen den Ort und das Design der spezialisierten Komponenten.
 ### /canvas
-Diese Komponente bildet das eigentliche Whiteboard, die eigentliche "weiße Fläche" ab. Alle Module werden in einer Array  im "canvasmoule-Service" gespeichert. Dieses Array wird mit der *ngFor-Schleife ausgegeben und im frontend angezeigt.   
+Diese Komponente bildet das eigentliche Whiteboard, die eigentliche "weiße Fläche" ab. Alle Module werden in einer Array  im _canvasmoudle.service.ts_ gespeichert. Dieses Array wird mit der *ngFor-Schleife ausgegeben und im frontend angezeigt.   
 Die Modul-Objekte haben einen Parameter _type_. Anhand diesen kann die HTML-Struktur für jedes Modul angepasst werden. Dadurch kann jede Art von Modul in einer Array gespeichert werden.
 
 Zusätzliche Aufgabe diese Komponente ist die Kommunikation mit dem _canvasmoule.service.ts_. Die Funktionen des Services werden von hier aus aufgerufen. Zum Beispiel auf Knopfdruck, oder falls ein Objekt erstellt und bewegt wird.
@@ -34,8 +34,7 @@ Dieser Komponente verarbeitet alle Inhalte der Kopfzeile. Aktuell befindet sich 
 Die Toolbar befindet sich am linken Rand. Auf Knopfdruck können dort neue Module in das Whiteboard eingefügt werden. Ein Knopfdruck führt die zugehörige Funktion in _/services/canvasmodule/chat.canvasmodule.ts_ aus.
 
 ## /interfaces
-### canvasModule.ts
-### chat-message.ts
+[Interfaces in TypeScript](https://www.typescriptlang.org/docs/handbook/interfaces.html) definieren selbs-erstellte Typen. Mit diesen Typen können wir sichergehen, dass Module und Chatnachrichten den richtigen Objekt-Aufbau haben und somit korrekt verarbeitet werden können.
 
 ## /services
 ### /array-checks

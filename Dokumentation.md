@@ -7,7 +7,7 @@ Verwendete Techniken: [Angular](https://angular.io/)(frontend), [node.js](https:
 ## Aufbau
 Das Projekt hat zwei zentrale Komponenten. Das Front-End im Ordner _/angular_ und der node.js-Server im Ordner _/server_. Im folgenden wird auf diese beiden nacheinander genauer eingegangen.
 
-Generell ist die Art und Weise Darstellung in [/components](#/components) manifestiert. Die Logik und Funktionsweise ist in einzelnen [/services](#/services) ausgelagert.
+Generell ist die Art und Weise Darstellung in [/components](#components) manifestiert. Die Logik und Funktionsweise ist in einzelnen [/services](#services) ausgelagert.
 
 ## Begriffe
 **Komponente / Component:** Beschreibt das [ng-component](https://angular.io/guide/displaying-data) von Angular selbst.   
@@ -19,13 +19,13 @@ Alle offensichtlichen Abschnitte in unserem Front-End sind auf einzelne Componen
 ### /root
 Das ist die Wurzel-Komponente hier ist der Einstieg in die Anwendung und alle anderen Components werden eingebunden. Die Grundlegende HTML-Struktur wird in dieser Komponente definiert. CSS-Styles und HTML-Tags bestimmen den Ort und das Design der spezialisierten Komponenten.
 ### /canvas
-Diese Komponente bildet das eigentliche Whiteboard, die eigentliche "weiße Fläche" ab. Alle Module werden in einer Array  im _canvasmoudle.service.ts_ gespeichert. Dieses Array wird mit der *ngFor-Schleife ausgegeben und im frontend angezeigt.   
+Diese Komponente bildet das eigentliche Whiteboard, die eigentliche "weiße Fläche" ab. Alle Module werden in einer Array  im [_canvasmodule.service.ts_](#canvasmodule) gespeichert. Dieses Array wird mit der *ngFor-Schleife ausgegeben und im frontend angezeigt.   
 Die Modul-Objekte haben einen Parameter _type_. Anhand diesen kann die HTML-Struktur für jedes Modul angepasst werden. Dadurch kann jede Art von Modul in einer Array gespeichert werden.
 
-Zusätzliche Aufgabe diese Komponente ist die Kommunikation mit dem _canvasmoule.service.ts_. Die Funktionen des Services werden von hier aus aufgerufen. Zum Beispiel auf Knopfdruck, oder falls ein Objekt erstellt und bewegt wird.
+Zusätzliche Aufgabe diese Komponente ist die Kommunikation mit dem [_canvasmodule.service.ts_](#canvasmodule). Die Funktionen des Services werden von hier aus aufgerufen. Zum Beispiel auf Knopfdruck, oder falls ein Objekt erstellt und bewegt wird.
 
 ### /chat
-In diesem Ordner befindet sich die Logik für den Chat, der sich hinter der Seitenleiste versteckt. Ähnlich wie die canvas-Komponente kommuniziert diese mit dem zugehörigen Service "chat.service". Falls eine Nachricht abgeschickt, oder gelöscht wird, finden Funktionsaufrufe statt. 
+In diesem Ordner befindet sich die Logik für den Chat, der sich hinter der Seitenleiste versteckt. Ähnlich wie die [canvas](#canvas)-Komponente kommuniziert diese mit dem zugehörigen Service [_chat.service.ts_](#chat-1). Falls eine Nachricht abgeschickt, oder gelöscht wird, finden Funktionsaufrufe statt. 
 
 Der Chatverlauf wird im zugehörigen Service in einer Array gespeichert. Die Ausgabe-Logik befindet sich aber in _chat.component.html_. Mit einer *ngFor-Schleife werde die einzelnen Nachrichten angezeigt. Neue Nachrichten werden immer unten angezeigt. Falls der Platz für die Nachrichten nicht reicht, verlängert sich die Anzeige. Per Maus-Scoll können so alle Nachrichten überblickt werden.
 

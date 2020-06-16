@@ -2,7 +2,7 @@
 Dieses Projekt ist eine Studienarbeit im Fach "Praxis Projekt" an der Hochschule Ansbach. Darum muss dieses Projekt ausführlich dokumentiert werden. Diese Dokumentation weicht deshalb von "üblichen" ab.
 
 Projekt-Teilnehmer: Johannes Munker (@[jomunker](https://github.com/jomunker)), Lisa Okezie (@[lisaokezie](https://github.com/lisaokezie)), Markus Schranz  (@[maadc](https://github.com/maadc))  
-Verwendete Techniken: [Angular](https://angular.io/)(frontend), [node.js](https://nodejs.org/en/) (server), [socket.io](https://socket.io/) (realtime collaboration framework), [NeDB](https://github.com/louischatriot/nedb/) (datenbank)
+Verwendete Techniken: [Angular](https://angular.io/)(frontend),[Angular Material](https://material.angular.io/) (frontend Design) , [node.js](https://nodejs.org/en/) (server), [socket.io](https://socket.io/) (realtime collaboration framework), [NeDB](https://github.com/louischatriot/nedb/) (datenbank)
 
 ## Aufbau
 Das Projekt hat zwei zentrale Komponenten. Das Front-End im Ordner _/angular_ und der node.js-Server im Ordner _/server_. Im folgenden wird auf diese beiden nacheinander genauer eingegangen.
@@ -23,6 +23,8 @@ Durch diesen konstanten Austausch wird der Eindruck von Änderungen in Echtzeit 
 
 **Beispiel:** Wenn ein Client eine Chatnachricht sendet wird diese nicht lokal gespeichert, sondern es wird im Hintergrund ein `socket.emit()` ausgeführt. Die Nachricht wird an den Server geschickt und mit `socket.on()` empfangen. Die empfangende Nachricht wird dann sofort wieder an alle mit `socket.emit()` geschickt. Auch der sendende Client bekommt die Nachricht. Die Nachricht wird dann in die Array `chatRecord` eingefügt und von Angular automatisch im Frontend angezeigt.
 
+## Angular Material
+Dieses Framework bringt nicht nur hübsche Design-Elemente und Styles mit. Wir bereichern uns an den zusätzlichen Funktionen: M[Modul-Verschiebung mit Drag-Drop](https://material.angular.io/cdk/drag-drop/overview) und der [Seitennavigation](https://material.angular.io/components/sidenav/overview) in der unser Chat verborgen liegt.
 
 # /angular/app/src
 

@@ -7,6 +7,8 @@ Verwendete Techniken: [Angular](https://angular.io/)(frontend), [node.js](https:
 ## Aufbau
 Das Projekt hat zwei zentrale Komponenten. Das Front-End im Ordner _/angular_ und der node.js-Server im Ordner _/server_. Im folgenden wird auf diese beiden nacheinander genauer eingegangen.
 
+Generell ist die Art und Weise Darstellung in [/components](#/components) manifestiert. Die Logik und Funktionsweise ist in einzelnen [/services](#/services) ausgelagert.
+
 ## Begriffe
 **Komponente / Component:** Beschreibt das [ng-component](https://angular.io/guide/displaying-data) von Angular selbst.   
 **Modul:** Ein einzelnes Element das auf dem Whiteboard dargestellt wird. Arten: Text, Bild, Checkliste

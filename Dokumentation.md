@@ -57,7 +57,8 @@ Die Toolbar befindet sich am linken Rand. Auf Knopfdruck können dort neue Modul
 [Interfaces in TypeScript](https://www.typescriptlang.org/docs/handbook/interfaces.html) definieren selbst-erstellte Typen. Mit diesen Typen können wir sichergehen, dass Module und Chatnachrichten den richtigen Objekt-Aufbau haben und somit korrekt verarbeitet werden können.
 
 ### CanvasModule
-`export interface CanvasModule {
+```
+export interface CanvasModule {
   _id: string,
   idHTML: number, //count
   type: string, //category
@@ -69,14 +70,15 @@ Die Toolbar befindet sich am linken Rand. Auf Knopfdruck können dort neue Modul
   },
   content: string
 }
-`
+```
 
 ### ChatMsg
-`export interface ChatMsg {
+```
+export interface ChatMsg {
   _id: string,
   message: string
 }
-`
+```
 
 ## /services
 Services in Angular ist ausgelagerte Code. Aus gleichen Gründen, die auch für Komponenten sprechen, haben wir essenzielle Funktionen in Services gebündelt.
@@ -120,13 +122,15 @@ Interessant an einem node-Server ist, dass JavaScript sowohl im Front- als auch 
 
 ## /index.js
 ### Serverstart
-`
+```
 //Starte den Server und verteile eine statische Webseite, die sich im Ordner [/dist](#dist) befindet.
-app.use(express.static('../dist/'));
+  app.use(express.static('../dist/'));
+ 
 //Stehe im localhost unter dem Port 3000 zur Verfügung.
-http.listen(3000, () => {
-    console.log('listening on *:3000');
-});`
+  http.listen(3000, () => {
+      console.log('listening on *:3000');
+  });
+```
 
 ### Datenbank
 Zu Beginn haben wir drei verschiedene Datenbank-Arten ausprobiert:
@@ -134,15 +138,15 @@ Zu Beginn haben wir drei verschiedene Datenbank-Arten ausprobiert:
 * [MongoDB](https://www.mongodb.com/)
 * [ShareDB](https://github.com/share/sharedb#features)
 Wir haben uns für NeDB entscheiden. Diese Datenbank ist vom Funktionsumfang und der Einfachheit ideal für uns. Auch in Hinblick auf das Hosting. NeDB erstellt für jede Datenbank eine .db-Datei die im Server-Ordner liegt.
-
-`
+```
 //Erstelle zwei Datenbanken. Falls die Datei nicht vorhanden ist, erstelle eine.
-const db = new Database({filename: 'database.db', timestampData: true} );
-const chatdb = new Database({filename: 'chat.db', timestampData: true} );
+  const db = new Database({filename: 'database.db', timestampData: true} );
+  const chatdb = new Database({filename: 'chat.db', timestampData: true} );
+
 //Mache beide Datenbanken betriebsbereit.
-db.loadDatabase();
-chatdb.loadDatabase();
-`
+  db.loadDatabase();
+  chatdb.loadDatabase();
+```
 
 ### Serverseitiges Socket
 Die serverseitigen Funktionen von Socket sind gleich aufgebaut, wie auch im Frontend.   
@@ -151,7 +155,7 @@ Die serverseitigen Funktionen von Socket sind gleich aufgebaut, wie auch im Fron
 Erst wird socket initialisiert. Innerhalb der Callback-Funktion werden die Empfangskanäle konfiguriert. Für jedes clientseitige `socket.emit()` muss es ein serverseitiges `socket.on()` geben. Alle Datenbank-Manipulationen für Module und Chatnachrichten werden in diesem Code-Abschnitt bearbeitet.
 
 Wir benutzen die `_id` der Datenbank-Objekte um jedes Modul identifizieren zu können. Die Datenbank-Funktionen (insert, delete, update) bieten einen Callback, um das verarbeitete Objekt aus der Datenbank gleich weiter verarbeiten zu können. Nach der Datenbank-Verarbeitung nutzen schicken wir die Objekte an alle Clients. Beispiel:   
-`
+```
 //Ein Client hat eine Nachricht abgeschickt.
 socket.on('new chat message', (obj) => {
         chatdb.insert({
@@ -164,7 +168,8 @@ socket.on('new chat message', (obj) => {
             console.log('new object: ' + JSON.stringify(newDoc));
             io.emit('new chat message', newDoc);
         });
-    });`
+    });
+```
 
 ## /*.db
 ## /uploads

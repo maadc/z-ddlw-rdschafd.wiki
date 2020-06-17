@@ -4,6 +4,25 @@ Dieses Projekt ist eine Studienarbeit im Fach "Praxis Projekt" an der Hochschule
 Projekt-Teilnehmer: Johannes Munker (@[jomunker](https://github.com/jomunker)), Lisa Okezie (@[lisaokezie](https://github.com/lisaokezie)), Markus Schranz  (@[maadc](https://github.com/maadc))  
 Verwendete Techniken: [Angular](https://angular.io/)(frontend), [Angular Material](https://material.angular.io/) (frontend Design), [node.js](https://nodejs.org/en/) (server), [socket.io](https://socket.io/) (realtime collaboration framework), [NeDB](https://github.com/louischatriot/nedb/) (datenbank)
 
+## Fragestellungen
+**Wie sieht die konkrete Aufgabenstellung aus?**   
+Ein unendlich großes Whiteboard. Zentral verfügbar und von allen Mitgliedern gleichzeitig editierbar. Individuelle Gestaltung durch Module. Alle Module sind verschiebbar.
+
+**Ziele, Zielsetzung. Wem soll das Projekt wofür dienen?**   
+Ein Projektorganisations-Tool für Studenten (für Gruppenarbeiten)
+
+**Maßgeschneiderte Lösung oder eher Plattform für verschiedene Anwendungen?**   
+Keine maßgeschneiderte Lösung. Das Whiteboard wird durch unterschiedliche Module maximal anpassbar.
+
+**Hosting? Individuell? oder SaaS (Software as a Service)?**   
+Als Ergebnis soll ein Datei-Paket entstehen, welches einfach auf den privaten Server hochgeladen werden kann. Dann kann es schon losgehen!
+
+**Mit wem könnte man das Produkt erproben/testen?**   
+Studenten, bzw. jeder der aktuell ein Projekt hat.
+
+**Kriterien für einen erfolgreichen Abschluss des Projekts?**   
+Ein Tool mit dem wir diese Studienarbeit hätten durchplanen können.
+
 ## Aufbau
 Das Projekt hat zwei zentrale Komponenten. Das Front-End im Ordner _/angular_ und der node.js-Server im Ordner _/server_. Im folgenden wird auf diese beiden nacheinander genauer eingegangen.
 
@@ -136,7 +155,7 @@ Interessant an einem node-Server ist, dass JavaScript sowohl im Front- als auch 
 Zu Beginn haben wir drei verschiedene Datenbank-Arten ausprobiert:
 * [NeDB](https://github.com/louischatriot/nedb/)
 * [MongoDB](https://www.mongodb.com/)
-* [ShareDB](https://github.com/share/sharedb#features)
+* [ShareDB](https://github.com/share/sharedb#features)   
 Wir haben uns für NeDB entscheiden. Diese Datenbank ist vom Funktionsumfang und der Einfachheit ideal für uns. Auch in Hinblick auf das Hosting. NeDB erstellt für jede Datenbank eine .db-Datei die im Server-Ordner liegt.
 ```
 //Erstelle zwei Datenbanken. Falls die Datei nicht vorhanden ist, erstelle eine.
@@ -172,4 +191,9 @@ socket.on('new chat message', (obj) => {
 ```
 
 ## /*.db
+Aktuell haben wir zwei Datenbanken.   
+`chat.db`, welche alle Chatnachrichten mit dem Typen [ChatMsg](#chatmsg) beinhaltet.
+`database.db`, welche alle Module mit dem Typen [CanvasModule](#canvasmodule) beinhaltet.
+
 ## /uploads
+In diesem Ordner werden alle Bild-Dateien abgelegt, die in das Whiteboard hochgeladen wurden.

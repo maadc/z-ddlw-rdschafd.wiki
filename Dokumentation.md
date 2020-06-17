@@ -109,7 +109,62 @@ Es sind drei Arten von Funktionen in diesem Service verbaut:
 
 **socket.emit():** Falls Nachrichten in der Seitenleiste abgeschickt oder gelöscht werdenpassiert in [/components/chat](#chat) ein Funktionsaufruf. Dieser führt das jeweilige `socket.emit()` in diesem Service aus. Die neue Nachricht wird verteilt, oder aus der Datenbank gelöscht.
 
+# /dist
+Die Angular-Anwendung wird nach dem build-Prozess in diesem Ordner gespeichert. Die ganze frontend-Anwendung wird dann vom node.js-Server an alle Clients ausgespielt.
+
 # /server
+In diesem Ordner befinden sich alle serverbasierten Datein. Dieser Ordner ist der node.js-Server.   
+socket.io benutzt [Express](https://expressjs.com/) als Framework, um schnell und einfach einen node.js-Server aufzusetzen.
+
+Interessant an einem node-Server ist, dass JavaScript sowohl im Front- als auch im Backend verwendet wird. Deshalb bleibt die Art und Weise der Programmierung gleich. Wir können ein `console.log()` verwenden, alle socket-funktionen gleich aufbauen und auch ein POST-Request ähnlich coden.
+
 ## /index.js
+### Serverstart
+`
+//Starte den Server und verteile eine statische Webseite, die sich im Ordner [/dist](#dist) befindet.
+app.use(express.static('../dist/'));
+//Stehe im localhost unter dem Port 3000 zur Verfügung.
+http.listen(3000, () => {
+    console.log('listening on *:3000');
+});`
+
+### Datenbank
+Zu Beginn haben wir drei verschiedene Datenbank-Arten ausprobiert:
+* [NeDB](https://github.com/louischatriot/nedb/)
+* [MongoDB](https://www.mongodb.com/)
+* [ShareDB](https://github.com/share/sharedb#features)
+Wir haben uns für NeDB entscheiden. Diese Datenbank ist vom Funktionsumfang und der Einfachheit ideal für uns. Auch in Hinblick auf das Hosting. NeDB erstellt für jede Datenbank eine .db-Datei die im Server-Ordner liegt.
+
+`
+//Erstelle zwei Datenbanken. Falls die Datei nicht vorhanden ist, erstelle eine.
+const db = new Database({filename: 'database.db', timestampData: true} );
+const chatdb = new Database({filename: 'chat.db', timestampData: true} );
+//Mache beide Datenbanken betriebsbereit.
+db.loadDatabase();
+chatdb.loadDatabase();
+`
+
+### Serverseitiges Socket
+Die serverseitigen Funktionen von Socket sind gleich aufgebaut, wie auch im Frontend.   
+`io.on('connection', (socket) => { socket.on() }`
+
+Erst wird socket initialisiert. Innerhalb der Callback-Funktion werden die Empfangskanäle konfiguriert. Für jedes clientseitige `socket.emit()` muss es ein serverseitiges `socket.on()` geben. Alle Datenbank-Manipulationen für Module und Chatnachrichten werden in diesem Code-Abschnitt bearbeitet.
+
+Wir benutzen die `_id` der Datenbank-Objekte um jedes Modul identifizieren zu können. Die Datenbank-Funktionen (insert, delete, update) bieten einen Callback, um das verarbeitete Objekt aus der Datenbank gleich weiter verarbeiten zu können. Nach der Datenbank-Verarbeitung nutzen schicken wir die Objekte an alle Clients. Beispiel:   
+`
+//Ein Client hat eine Nachricht abgeschickt.
+socket.on('new chat message', (obj) => {
+        chatdb.insert({
+            //Lege die Objekt-Struktur hier fest.            
+            _id: obj._id,
+            message: obj.message
+        }, (err, newDoc) => {
+            //callback mit dem neuen Objekt
+            //Logge das neue Objekt und sende es dann mit io.emit() an alle Clients.
+            console.log('new object: ' + JSON.stringify(newDoc));
+            io.emit('new chat message', newDoc);
+        });
+    });`
+
 ## /*.db
 ## /uploads

@@ -56,6 +56,28 @@ Die Toolbar befindet sich am linken Rand. Auf Knopfdruck können dort neue Modul
 ## /interfaces
 [Interfaces in TypeScript](https://www.typescriptlang.org/docs/handbook/interfaces.html) definieren selbst-erstellte Typen. Mit diesen Typen können wir sichergehen, dass Module und Chatnachrichten den richtigen Objekt-Aufbau haben und somit korrekt verarbeitet werden können.
 
+### CanvasModule
+`export interface CanvasModule {
+  _id: string,
+  idHTML: number, //count
+  type: string, //category
+  position: {
+    x: number,
+    y: number,
+    width: number,
+    height: number
+  },
+  content: string
+}
+`
+
+### ChatMsg
+`export interface ChatMsg {
+  _id: string,
+  message: string
+}
+`
+
 ## /services
 Services in Angular ist ausgelagerte Code. Aus gleichen Gründen, die auch für Komponenten sprechen, haben wir essenzielle Funktionen in Services gebündelt.
 
@@ -76,8 +98,16 @@ Bei diesen drei Funktionen wird das veränderte Modul schon als JavaScript-Objek
 
 **socket.emit():** Falls Objekte in [/toolbar](#toolbar) erstellt, in [/component/canvas](/canvas) verschoben oder verändert werden passiert in den jeweiligen Komponenten ein Funktionsaufruf. Dieser führt das jeweilige `socket.emit()` in diesem Service aus.
 
-
 ### /chat
+In der Variable `chatRecord` werden alle Chatnachrichten als Objekte des Types `ChatMsg` abgelegt. Diese werden dann wegen dem [Angular data-binding](https://angular.io/guide/displaying-data) sofort ausgegeben.
+
+Es sind drei Arten von Funktionen in diesem Service verbaut:
+
+**POST-Request:** Sobald die Seitenleiste geöffnet wird, wird der Chatverlauf aus der Datenbank geladen und in `chatRecord` gespeichert. Mit der selbstentwickelten API-Schnittstelle werden Daten aus der Datenbank zwischen Client und Server ausgetauscht.
+
+**socket.on():** Der eigentliche Empfang von Chatnachrichten findet in [/components/chat](#chat) statt. Dort wird eine Funktion aufgerufen, die wiederum eine Funktion in diesem Service aktiviert. Je nach Art der Änderung werden Nachrichten-Objekte hinzugefügt (`chatRecordPush`) oder gelöscht (`chatRecordSplice`).   
+
+**socket.emit():** Falls Nachrichten in der Seitenleiste abgeschickt oder gelöscht werdenpassiert in [/components/chat](#chat) ein Funktionsaufruf. Dieser führt das jeweilige `socket.emit()` in diesem Service aus. Die neue Nachricht wird verteilt, oder aus der Datenbank gelöscht.
 
 # /server
 ## /index.js

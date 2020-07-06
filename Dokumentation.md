@@ -1,5 +1,6 @@
 # Grundlegendes
 Dieses Projekt ist eine Studienarbeit im Fach "Praxis Projekt" an der Hochschule Ansbach. Die Dokumentation ist so geschrieben, dass nach dem durchlesen ein möglichst einfacher Wiedereinstieg möglich ist.
+
 Projekt-Teilnehmer: Johannes Munker (@[jomunker](https://github.com/jomunker)), Lisa Okezie (@[lisaokezie](https://github.com/lisaokezie)), Markus Schranz  (@[maadc](https://github.com/maadc))  
 Verwendete Techniken: [Angular](https://angular.io/)(frontend), [Angular Material](https://material.angular.io/) (frontend Design), [node.js](https://nodejs.org/en/) (server), [socket.io](https://socket.io/) (realtime collaboration framework), [NeDB](https://github.com/louischatriot/nedb/) (datenbank)
 

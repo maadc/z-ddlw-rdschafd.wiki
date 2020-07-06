@@ -1,6 +1,5 @@
 # Grundlegendes
-Dieses Projekt ist eine Studienarbeit im Fach "Praxis Projekt" an der Hochschule Ansbach. Darum muss dieses Projekt ausführlich dokumentiert werden. Diese Dokumentation weicht deshalb von "üblichen" ab.
-
+Dieses Projekt ist eine Studienarbeit im Fach "Praxis Projekt" an der Hochschule Ansbach. Die Dokumentation ist so geschrieben, dass nach dem durchlesen ein möglichst einfacher Wiedereinstieg möglich ist.
 Projekt-Teilnehmer: Johannes Munker (@[jomunker](https://github.com/jomunker)), Lisa Okezie (@[lisaokezie](https://github.com/lisaokezie)), Markus Schranz  (@[maadc](https://github.com/maadc))  
 Verwendete Techniken: [Angular](https://angular.io/)(frontend), [Angular Material](https://material.angular.io/) (frontend Design), [node.js](https://nodejs.org/en/) (server), [socket.io](https://socket.io/) (realtime collaboration framework), [NeDB](https://github.com/louischatriot/nedb/) (datenbank)
 
@@ -52,6 +51,8 @@ Alle offensichtlichen Abschnitte in unserem Front-End sind auf einzelne Componen
 
 ### /root
 Das ist die Wurzel-Komponente hier ist der Einstieg in die Anwendung und alle anderen Components werden eingebunden. Die Grundlegende HTML-Struktur wird in dieser Komponente definiert. CSS-Styles und HTML-Tags bestimmen den Ort und das Design der spezialisierten Komponenten.
+
+Die Komponente beinhaltet keine Funktionen. Die `root.component.html` bildet das HTML-Gerüst.
 
 ### /canvas
 Diese Komponente bildet das eigentliche Whiteboard, die eigentliche "weiße Fläche" ab. Alle Module werden in einer Array  im [_canvasmodule.service.ts_](#canvasmodule) gespeichert. Dieses Array wird mit der *ngFor-Schleife ausgegeben und im frontend angezeigt.   
